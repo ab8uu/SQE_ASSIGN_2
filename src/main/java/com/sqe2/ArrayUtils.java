@@ -6,7 +6,7 @@ public class ArrayUtils {
     
     public int findMax(int[] numbers) {
        
-        // Add validation to satisfy the test cases
+        
         if (numbers == null) {
             throw new IllegalArgumentException("Input array cannot be null");
         }
