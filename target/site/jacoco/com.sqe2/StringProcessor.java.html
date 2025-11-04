@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StringProcessor.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java-setup-demo</a> &gt; <a href="index.source.html" class="el_package">com.sqe2</a> &gt; <span class="el_source">StringProcessor.java</span></div><h1>StringProcessor.java</h1><pre class="source lang-java linenums">package com.sqe2;
+
+/**
+ * Main application class for String utilities.
+ *
+ * FIX: Removed the incorrect check for cleaned.isEmpty()
+ * which was returning false. The while loop correctly handles
+ * an empty string and returns true.
+ */
+<span class="fc" id="L10">public class StringProcessor {</span>
+
+    /**
+     * Reverses a given string.
+     * @param input The string to reverse.
+     * @return The reversed string.
+     */
+    public String reverse(String input) {
+<span class="fc bfc" id="L18" title="All 2 branches covered.">        if (input == null) {</span>
+<span class="fc" id="L19">            return null;</span>
+        }
+<span class="fc" id="L21">        return new StringBuilder(input).reverse().toString();</span>
+    }
+
+    /**
+     * Checks if a string is a palindrome.
+     * Ignores case and non-alphanumeric characters.
+     * @param input The string to check.
+     * @return true if the string is a palindrome, false otherwise.
+     */
+    public boolean isPalindrome(String input) {
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (input == null) {</span>
+<span class="fc" id="L32">            return false;</span>
+        }
+
+<span class="fc" id="L35">        String cleaned = input.replaceAll(&quot;[^a-zA-Z0-9]&quot;, &quot;&quot;).toLowerCase();</span>
+
+        // --- THIS BUG IS NOW FIXED ---
+        // The old, buggy code was:
+        // if (cleaned.isEmpty()) {
+        //     return false; // This was the bug!
+        // }
+        // By removing that block, the code below now works.
+        // --- END OF FIX ---
+
+<span class="fc" id="L45">        int left = 0;</span>
+<span class="fc" id="L46">        int right = cleaned.length() - 1;</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        while (left &lt; right) {</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">            if (cleaned.charAt(left) != cleaned.charAt(right)) {</span>
+<span class="fc" id="L50">                return false;</span>
+            }
+<span class="fc" id="L52">            left++;</span>
+<span class="fc" id="L53">            right--;</span>
+        }
+<span class="fc" id="L55">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
